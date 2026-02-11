@@ -1,0 +1,129 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+
+    <!-- UIX v2 protocol bridge (OBLIGATORIU) -->
+    <script src="../mfiles.extensibility.protocol.js"></script>
+
+    <!-- Kendo UI (CDN – safe for UIX Web/Desktop) -->
+    <link rel="stylesheet" href="https://kendo.cdn.telerik.com/themes/12.0.1/default/default-main.css" />
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://kendo.cdn.telerik.com/2025.3.1002/js/kendo.all.min.js"></script>
+
+    <!-- (optional) Telerik license activator -->
+    <script src="./telerik-license.js"></script>
+
+    <!-- CSS-ul tău -->
+    <link rel="stylesheet" href="../assets/commentsDashboard.css" />
+
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Comments</title>
+</head>
+
+<body class="k-content">
+
+<!-- Loading Overlay -->
+<div id="loadingOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(255,255,255,0.8); z-index:10000; justify-content:center; align-items:center;">
+    <div style="text-align:center;">
+        <span class="k-icon k-i-loading" style="font-size:48px; color:#ff6358;"></span>
+        <div style="margin-top:10px; font-size:16px; color:#424242;">Loading...</div>
+    </div>
+</div>
+
+<div style="padding:12px;">
+    <!-- Add/Edit Comment Form (visible only for Released documents in specific states) -->
+    <div id="commentForm" style="display:none; margin-bottom:20px; padding:15px; border:1px solid #ddd; border-radius:4px; background:#f9f9f9;">
+        <h3 style="margin-top:0;">Add Comment</h3>
+        <form id="frmAddComment">
+            <div style="margin-bottom:10px;">
+                <label>Comment Text *</label>
+                <textarea id="txtComment" required style="width:100%; height:100px; padding:6px;"></textarea>
+            </div>
+            <div style="display:flex; gap:15px; margin-bottom:10px;">
+                <div style="flex:1;">
+                    <label>Section</label>
+                    <input id="txtSection" style="width:100%; padding:6px; border:1px solid #ddd; border-radius:4px;">
+                </div>
+                <div style="width:140px;">
+                    <label>Page</label>
+                    <input id="txtPage" type="number" style="width:100%; padding:6px; border:1px solid #ddd; border-radius:4px;">
+                </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+                <button type="submit" id="btnSubmitComment" class="k-button k-primary">Add Comment</button>
+                <button type="button" id="btnSaveEdit" class="k-button k-primary" style="display:none;">Save Changes</button>
+                <button type="button" id="btnCancelEdit" class="k-button" style="display:none;">Cancel</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Search and Tab UI (visible for Working Copy documents) -->
+    <div id="workingCopyUI" style="display:none;">
+        <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
+            <input id="txtSearch" placeholder="Search..." style="width:320px;">
+        </div>
+
+        <div id="tabs">
+            <ul>
+                <li class="k-state-active">Pending</li>
+                <li>Approved</li>
+                <li>Rejected</li>
+                <li>Postponed</li>
+            </ul>
+
+            <div><div id="gridPending"></div></div>
+            <div><div id="gridApproved"></div></div>
+            <div><div id="gridRejected"></div></div>
+            <div><div id="gridPostponed"></div></div>
+        </div>
+    </div>
+
+    <!-- Simple List UI (visible for Released documents) -->
+    <div id="releasedUI" style="display:none;">
+        <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
+            <input id="txtSearchReleased" placeholder="Search..." style="width:320px;">
+        </div>
+        <div id="gridReleased"></div>
+    </div>
+</div>
+
+<!-- Debug Toggle Button -->
+<div style="margin:10px 0;">
+    <button id="btnToggleDebug" class="k-button k-button-sm k-button-solid k-button-solid-base k-rounded-md" style="font-size:11px;">Show Debug</button>
+</div>
+
+<!-- Debug Trace (hidden by default) -->
+<div id="trace" style="display:none; margin:10px 0; padding:8px; border:1px solid #ddd; font-family:Consolas, monospace; font-size:12px; max-height:180px; overflow:auto; white-space:pre-wrap;"></div>
+
+<!-- Editor window -->
+<div id="wndEditor" style="display:none;">
+    <form id="frmEditor">
+        <div style="margin-bottom:10px;">
+            <label>Text</label>
+            <textarea id="edText" required style="width:100%; height:120px;"></textarea>
+        </div>
+
+        <div style="display:flex; gap:15px; margin-bottom:10px;">
+            <div style="flex:1;">
+                <label>Section</label>
+                <input id="edSection" style="width:100%; padding:6px; border:1px solid #ddd; border-radius:4px;">
+            </div>
+            <div style="width:140px;">
+                <label>Page</label>
+                <input id="edPage" style="width:100%; padding:6px; border:1px solid #ddd; border-radius:4px;">
+            </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button type="button" id="btnCancel" class="k-button">Cancel</button>
+            <button type="button" id="btnSave" class="k-button k-primary">Save</button>
+        </div>
+    </form>
+</div>
+
+<!-- Dashboard logic -->
+<script src="comments-dashboard.js"></script>
+
+</body>
+</html>

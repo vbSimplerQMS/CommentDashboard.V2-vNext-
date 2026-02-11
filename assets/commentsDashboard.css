@@ -1,0 +1,126 @@
+/* Reset și setări de bază pentru mediul M-Files */
+body {
+    background-color: #f4f6f8; /* Un gri deschis, profesional */
+    padding: 12px;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #333;
+    margin: 0;
+    overflow-y: auto;
+    height: 100vh;
+}
+
+/* Containerul principal pentru a asigura layout flexibil */
+#dashboard-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Personalizarea Widget-ului Kendo TabStrip */
+.k-tabstrip-wrapper {
+    border: none;
+}
+
+.k-tabstrip > .k-content {
+    padding: 10px 0; /* Spațiu sub tab-uri */
+    background-color: transparent;
+    border: none;
+}
+
+/* Stiluri pentru Kendo Card (Comentariul individual) */
+.k-card {
+    border-radius: 8px;
+    border: 1px solid #e1e4e8;
+    background-color: #ffffff;
+    transition: all 0.2s ease-in-out;
+}
+
+.k-card:hover {
+    border-color: #007bff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.k-card-header {
+    background-color: #fcfcfc;
+    border-bottom: 1px solid #f0f0f0;
+    padding: 10px 12px;
+}
+
+.k-card-title {
+    font-size: 14px;
+    margin: 0;
+}
+
+.k-card-body {
+    padding: 12px;
+    color: #444;
+}
+
+.k-card-footer {
+    padding: 8px 12px;
+    background-color: #f9f9f9;
+}
+
+/* Badge-uri de Status personalizate pentru tema Bootstrap-4 */
+.k-badge {
+    text-transform: uppercase;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* Culori specifice pentru rezoluții (Suprascriere dacă e nevoie) */
+.k-badge-success { background-color: #28a745 !important; }
+.k-badge-error { background-color: #dc3545 !important; }
+.k-badge-warning { background-color: #ffc107 !important; color: #212529 !important; }
+.k-badge-info { background-color: #17a2b8 !important; }
+
+/* Scrollbar discret (stil modern pentru motoarele bazate pe Chromium) */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e0;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #a0aec0;
+}
+
+/* Utilitare de aliniere (pentru a suplini lipsa kendo-theme-utils dacă e cazul) */
+.k-d-flex { display: flex !important; }
+.k-justify-content-between { justify-content: space-between !important; }
+.k-align-items-center { align-items: center !important; }
+.k-align-items-start { align-items: flex-start !important; }
+.k-gap-2 { gap: 0.5rem !important; }
+.k-font-weight-bold { font-weight: bold !important; }
+.k-mt-2 { margin-top: 0.5rem !important; }
+.k-mt-3 { margin-top: 1rem !important; }
+.k-mb-4 { margin-bottom: 1.5rem !important; }
+.k-p-2 { padding: 0.5rem !important; }
+
+/* Stiluri pentru butonul Add Comment */
+#btnSubmitComment {
+    background: linear-gradient(135deg, #0078d4 0%, #005a9e 100%) !important;
+    border: none !important;
+    color: white !important;
+    font-weight: 600 !important;
+    padding: 10px 24px !important;
+    font-size: 14px !important;
+    box-shadow: 0 2px 8px rgba(0, 120, 212, 0.3) !important;
+    transition: all 0.3s ease !important;
+}
+
+#btnSubmitComment:hover:not(:disabled) {
+    background: linear-gradient(135deg, #106ebe 0%, #005a9e 100%) !important;
+    box-shadow: 0 4px 12px rgba(0, 120, 212, 0.5) !important;
+    transform: translateY(-1px) !important;
+}
+
+#btnSubmitComment:active:not(:disabled) {
+    transform: translateY(0) !important;
+    box-shadow: 0 2px 6px rgba(0, 120, 212, 0.4) !important;
+}

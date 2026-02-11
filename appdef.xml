@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<application xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:noNamespaceSchemaLocation="http://www.m-files.com/schemas/appdef-client-v5.xsd">
+
+    <guid>7f1a8c92-d3b4-4e5f-a6c7-8b9d0e1f2a3b</guid>
+    <name>SimplerQMS Comment Dashboard - UIX V2</name>
+    <version>1.0</version>
+    <description>Dashboard for handling comments in Simpler QMS</description>
+    <publisher>SimplerQMS A/S</publisher>
+
+    <platforms>
+        <platform>Web</platform>
+        <platform>Desktop</platform>
+    </platforms>
+
+    <modules>
+        <module environment="shellui">
+            <file>shellui.js</file>
+        </module>
+    </modules>
+
+    <dashboards>
+        <dashboard id="comments-dashboard">
+            <content>comments-dashboard/comments-dashboard.html</content>
+            <allow-selection>true</allow-selection>
+        </dashboard>
+    </dashboards>
+
+</application>

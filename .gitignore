@@ -1,0 +1,8 @@
+# IDE
+.idea/
+
+# Archives
+*.zip
+
+# Dependencies
+node_modules/
